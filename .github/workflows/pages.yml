@@ -3,13 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +20,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check the maths
+        run: |
+          node tests/math.test.mjs
+          python3 -m pip install -q numpy
+          python3 python/checks.py
+
+      - name: Check the site files
+        run: |
+          test -f index.html
+          test -f attention.html
+          test -f position.html
+          test -f heads.html
+          test -f notebooks/real_bert_heads.ipynb
+
       - name: Collect the site
+        if: github.event_name != 'pull_request'
         run: |
           mkdir -p _site
           rsync -a \
@@ -31,20 +47,19 @@ jobs:
             --exclude '.gitignore' \
             ./ _site/
           test -f _site/index.html
-          test -f _site/attention.html
-          test -f _site/position.html
-          test -f _site/heads.html
-          test -f _site/notebooks/real_bert_heads.ipynb
 
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload the site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
