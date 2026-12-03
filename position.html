@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positional encoding · Inside the Machine</title>
+  <meta name="description" content="Interactive sinusoidal positional encodings from Attention Is All You Need, plus dog bites man.">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-channel">The Horizon Problem</span>
+          <span class="brand-ep">Inside the Machine</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Demos">
+        <a href="index.html">Home</a>
+        <a href="attention.html">Self-attention</a>
+        <a href="position.html" aria-current="page">Position</a>
+        <a href="heads.html">BERT heads</a>
+      </nav>
+    </div>
+    <div class="accent-line"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="kicker">Demo C</p>
+    <h1>A fingerprint for “where”</h1>
+    <p class="lede">Self-attention, on its own, sees a bag of words. “Dog bites man” and “man bites dog” would be the same pile. The paper adds a wave that depends only on the seat a word sits in.</p>
+
+    <div class="layout">
+      <aside class="tutorial panel" aria-labelledby="tut-title">
+        <h2 id="tut-title">Try this</h2>
+        <ol class="steps">
+          <li>
+            <strong>Read the recipe.</strong>
+            <p>It is only sines and cosines. Position goes in, a fingerprint comes out. Nobody trained these waves. They are written down.</p>
+          </li>
+          <li>
+            <strong>Stare at the heatmap.</strong>
+            <p>Low dimensions stripe quickly. High dimensions barely move. Toggle “sines first”. The columns change seats. The numbers do not.</p>
+          </li>
+          <li>
+            <strong>Drag the clocks.</strong>
+            <p>Each sin/cos pair is a hand. The first one laps about every 6.3 positions. In the paper’s 512-wide version, the last hand needs about 60,600 positions for one full turn.</p>
+          </li>
+          <li>
+            <strong>Hold k still and drag position.</strong>
+            <p>The angle between the two hands stays put. The 2×2 matrix does not contain the position. “Four places ahead” is the same turn from any seat. That is the trick.</p>
+          </li>
+          <li>
+            <strong>Switch to the slowest hand.</strong>
+            <p>Leave the step k where it is. The fast hand felt a shove. The slow hand barely notices. Same step, different gear.</p>
+          </li>
+          <li>
+            <strong>Flip dog and man.</strong>
+            <p>With position off, the output strips just swap. Turn position on and they change shape. Order now changes the result.</p>
+          </li>
+        </ol>
+        <p class="small muted">Paper: Vaswani et al. 2017, §3.5. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>.</p>
+      </aside>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="formula-title">
+          <h2 id="formula-title">The paper’s recipe</h2>
+          <div class="formula" id="formula">
+            <p>PE(pos, 2i) = sin( pos / 10000<sup>2i/d</sup> )</p>
+            <p>PE(pos, 2i+1) = cos( pos / 10000<sup>2i/d</sup> )</p>
+          </div>
+          <p id="formula-note"></p>
+          <p class="small muted">pos is the word’s place in the sentence, starting at 0. The pair index i picks which two of the d numbers. Even slot: sine. Odd slot: cosine of the same angle.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="heat-title">
+          <h2 id="heat-title">Heatmap</h2>
+          <p>Rows are positions. Columns are the numbers added to a word. Cyan is −1, off-white is 0, gold is +1.</p>
+          <fieldset>
+            <legend>Column order</legend>
+            <div class="chips">
+              <button class="btn is-on" type="button" id="order-interleaved" aria-pressed="true">Interleaved (sin, cos, sin, cos)</button>
+              <button class="btn" type="button" id="order-grouped" aria-pressed="false">Sines first, then cosines</button>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div style="flex:1 1 12rem">
+              <label for="width">Width d <span class="muted">(the paper uses 512)</span></label>
+              <select id="width">
+                <option value="32">32</option>
+                <option value="64" selected>64</option>
+                <option value="128">128</option>
+                <option value="512">512</option>
+              </select>
+            </div>
+            <div style="flex:2 1 16rem">
+              <label for="npos">Positions shown: <output id="npos-value" for="npos">48</output></label>
+              <input id="npos" type="range" min="16" max="100" step="1" value="48">
+            </div>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span>−1</span>
+            <span class="legend-bar div"></span>
+            <span>+1</span>
+          </div>
+          <div class="heat-scroll">
+            <canvas id="pe-heat" role="img" aria-describedby="heat-readout"></canvas>
+          </div>
+          <p id="heat-readout" aria-live="polite">Hover the heatmap, or type a position and a dimension.</p>
+          <div class="row">
+            <div style="flex:1">
+              <label for="read-pos">Position</label>
+              <input id="read-pos" type="number" min="0" max="99" value="1">
+            </div>
+            <div style="flex:1">
+              <label for="read-dim">Dimension</label>
+              <input id="read-dim" type="number" min="0" value="0">
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="clock-title">
+          <h2 id="clock-title">Clock hands</h2>
+          <p>Eight of the 256 hands in the paper’s width, d = 512. Sine is how far the hand leans across (cyan). Cosine is how far it points up (emerald). Drag position and they turn clockwise, each at its own speed.</p>
+          <label for="clock-pos">Position: <output id="clock-pos-value" for="clock-pos">40</output></label>
+          <input id="clock-pos" type="range" min="0" max="120" step="1" value="40">
+          <div id="clocks" class="clock-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="rot-title">
+          <h2 id="rot-title">A fixed turn</h2>
+          <p>Move from pos to pos + k and each hand rotates by an angle that ignores where you started. The matrix below is built only from k and the pair’s speed.</p>
+          <div class="row">
+            <div style="flex:1 1 14rem">
+              <label for="pair">Which hand</label>
+              <select id="pair">
+                <option value="0">Fastest · dims 0–1</option>
+                <option value="32">Pair 32 · dims 64–65</option>
+                <option value="128">Pair 128 · dims 256–257</option>
+                <option value="255">Slowest · dims 510–511</option>
+              </select>
+            </div>
+          </div>
+          <label for="rot-pos">Position: <output id="rot-pos-value" for="rot-pos">8</output></label>
+          <input id="rot-pos" type="range" min="0" max="80" step="1" value="8">
+          <label for="rot-k">Step k: <output id="rot-k-value" for="rot-k">4</output></label>
+          <input id="rot-k" type="range" min="1" max="24" step="1" value="4">
+          <div class="pair" id="rot-dials"></div>
+          <div id="rot-matrix" style="margin: 0.8rem 0"></div>
+          <p id="rot-check" class="callout mech"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="dog-title">
+          <h2 id="dog-title">Dog bites man</h2>
+          <p>Same toy layer both times. The word vectors and the three matrices were rolled with NumPy’s seed 11, the roll used for the episode, then frozen into this page. Position is the only switch.</p>
+          <fieldset>
+            <legend>Add the positional fingerprint?</legend>
+            <div class="chips">
+              <button class="btn is-on" type="button" id="pos-off" aria-pressed="true">Position off</button>
+              <button class="btn" type="button" id="pos-on" aria-pressed="false">Position on</button>
+            </div>
+          </fieldset>
+          <div class="pair" id="dog"></div>
+          <p id="dog-note" class="callout pay"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Demo C · sinusoidal positional encoding · Vaswani et al. 2017, §3.5.</p>
+      <p>The dog/man layer is a toy with a fixed seed, not a trained model.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/position.js"></script>
+</body>
+</html>
