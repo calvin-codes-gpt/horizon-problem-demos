@@ -47,7 +47,7 @@ The Python checks need NumPy. They confirm three things from the paper and the e
 
 ## Notebook
 
-`notebooks/real_bert_heads.ipynb` is meant to run from top to bottom in Colab with no edits. It pins `transformers==4.46.3` and `bertviz==1.4.0`, loads `bert-base-uncased` with eager attention (so the weights are actually returned), and checks the four heads on the episode’s two sentences.
+`notebooks/real_bert_heads.ipynb` is meant to run from top to bottom in Colab with no edits. It pins `transformers==4.46.3` and `bertviz==1.4.1` (that BertViz release imports cleanly on current IPython), loads `bert-base-uncased` with eager attention (so the weights are actually returned), and checks the four heads on the episode’s two sentences.
 
 The Open in Colab badge points at the `main` branch. It works after this repository’s Pages (and the notebook) are on `main`.
 
