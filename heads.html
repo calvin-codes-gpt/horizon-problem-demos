@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real BERT heads · Inside the Machine</title>
+  <meta name="description" content="A Colab notebook that opens four attention heads in bert-base-uncased, with the caveats kept in view.">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-channel">The Horizon Problem</span>
+          <span class="brand-ep">Inside the Machine</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Demos">
+        <a href="index.html">Home</a>
+        <a href="attention.html">Self-attention</a>
+        <a href="position.html">Position</a>
+        <a href="heads.html" aria-current="page">BERT heads</a>
+      </nav>
+    </div>
+    <div class="accent-line"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="kicker">Demo D</p>
+    <h1>Four heads, in a real model</h1>
+    <p class="lede">Demos B and C were toys. This one loads <span class="mono">bert-base-uncased</span>, a public BERT model, and draws attention with BertViz. It runs in Google Colab so this site can stay a pile of static files.</p>
+
+    <div class="layout">
+      <aside class="tutorial panel" aria-labelledby="tut-title">
+        <h2 id="tut-title">Try this</h2>
+        <ol class="steps">
+          <li>
+            <strong>Open the notebook.</strong>
+            <p>The badge uses Colab’s copy of the file on the <span class="mono">main</span> branch. You will need a free Google sign-in. The notebook itself has no keys in it.</p>
+          </li>
+          <li>
+            <strong>Run from the top.</strong>
+            <p>The first code cell installs two public libraries, transformers and bertviz, at pinned versions. Then the model downloads. A short sentence on a CPU is enough. No GPU required.</p>
+          </li>
+          <li>
+            <strong>Layer 6, head 9.</strong>
+            <p>On the river sentence, several words look back at a word that seems to govern them. River leans towards crossing. One sentence, one pattern.</p>
+          </li>
+          <li>
+            <strong>Layer 7, head 10.</strong>
+            <p>“the” and “at” look at the noun that follows. The and bank. The and river. At and bank.</p>
+          </li>
+          <li>
+            <strong>Layer 5, head 1, the slacker.</strong>
+            <p>Almost every word attends to [SEP], the marker BERT pins at the end of the sentence. A head can look busy and still be parked.</p>
+          </li>
+          <li>
+            <strong>Layer 3, head 10, on the animal sentence.</strong>
+            <p>“it” looks at “animal”. Other heads send “it” elsewhere. Pretty is not proof. Read the caveat before you fall in love with a picture.</p>
+          </li>
+        </ol>
+      </aside>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="open-title">
+          <h2 id="open-title">Open it in Colab</h2>
+          <p>
+            <a class="badge-link" href="https://colab.research.google.com/github/calvin-codes-gpt/horizon-problem-demos/blob/main/notebooks/real_bert_heads.ipynb">
+              <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab">
+            </a>
+          </p>
+          <p>Or read the file in the repository: <a href="notebooks/real_bert_heads.ipynb">notebooks/real_bert_heads.ipynb</a>.</p>
+          <p class="small muted">The Colab badge works once this file is on the <span class="mono">main</span> branch. Until then, use the notebook file from the pull request.</p>
+        </section>
+
+        <section class="panel callout mech" aria-labelledby="index-title">
+          <h2 id="index-title">Counted from zero</h2>
+          <p>Layers and heads are numbered from 0. That is the convention in Hugging Face Transformers, in BertViz, and in the episode’s scan scripts, which index the attention tensor as <span class="mono">A[layer, head, from, to]</span>.</p>
+          <p>Layer 6 is the seventh layer if you start at one. Head 9 is the tenth head. The notebook prints the token indexes beside the words and checks the patterns against those same numbers. If a tutorial somewhere starts at 1, it is talking about a different count.</p>
+        </section>
+
+        <div class="head-grid">
+          <article class="panel head-card">
+            <p class="letter">LAYER 6 · HEAD 9</p>
+            <h3>Looks a bit like syntax</h3>
+            <p>“I arrived at the bank after crossing the river.”</p>
+            <p>On this sentence the head puts a large share from river onto crossing, from crossing onto after, from bank onto at, and from the second “the” onto crossing. Several other words still pile onto [SEP].</p>
+          </article>
+          <article class="panel head-card gold">
+            <p class="letter">LAYER 7 · HEAD 10</p>
+            <h3>“the” finds its noun</h3>
+            <p>Same river sentence.</p>
+            <p>The first “the” attends to bank. The second “the” attends to river. “at” attends to bank. The nouns themselves are not playing the same game.</p>
+          </article>
+          <article class="panel head-card gold">
+            <p class="letter">LAYER 5 · HEAD 1</p>
+            <h3>The slacker head</h3>
+            <p>Same river sentence. Twelve token rows, counting [CLS] and [SEP].</p>
+            <p>At least ten of those rows peak on [SEP]. The episode’s picture had one exception here: “at” looking at “arrived”. The notebook prints every row so you can see the parking for yourself.</p>
+          </article>
+          <article class="panel head-card emer">
+            <p class="letter">LAYER 3 · HEAD 10</p>
+            <h3>“it” points at “animal”</h3>
+            <p>“The animal didn't cross the street because it was too tired.”</p>
+            <p>This head sends more than 80% of “it” onto “animal”. It is one head, on one sentence. A different head can send “it” to the street, or to the end marker.</p>
+          </article>
+        </div>
+
+        <section class="panel callout" aria-labelledby="caveat-title">
+          <h2 id="caveat-title">A picture, not an explanation</h2>
+          <p>Attention weights are not a complete account of what a model “thinks”. A head can be switched off, or its pattern can be a side effect of something else, and the output can stay much the same. Jain and Wallace (2019) argued that attention is not explanation. Wiegreffe and Pinter (2019) answered that it is not <em>not</em> explanation either. Both papers are worth the hour.</p>
+          <p>Head roles are loose patterns, not job titles. Clark, Khandelwal, Levy and Manning (2019) showed that some BERT heads often line up with syntax, and that some heads mostly stare at [SEP] or [CLS]. The four heads on this page were chosen for the episode by checking these two sentences. They are examples you can see, not rules the model promised to keep.</p>
+          <ul>
+            <li><a href="https://arxiv.org/abs/1810.04805">Devlin et al. 2019, BERT</a></li>
+            <li><a href="https://arxiv.org/abs/1906.04341">Clark et al. 2019, What Does BERT Look At?</a></li>
+            <li><a href="https://arxiv.org/abs/1902.10186">Jain and Wallace 2019, Attention is not Explanation</a></li>
+            <li><a href="https://arxiv.org/abs/1908.04626">Wiegreffe and Pinter 2019, Attention is not not Explanation</a></li>
+            <li><a href="https://github.com/jessevig/bertviz">BertViz, Jesse Vig</a></li>
+            <li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. 2017</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Demo D · bert-base-uncased via Hugging Face · pictures in BertViz.</p>
+      <p>Indexes start at 0. Patterns on two sentences are not laws.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-attention · Inside the Machine</title>
+  <meta name="description" content="An interactive toy of scaled dot-product attention. The hand-set example makes bank attend to river.">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-channel">The Horizon Problem</span>
+          <span class="brand-ep">Inside the Machine</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Demos">
+        <a href="index.html">Home</a>
+        <a href="attention.html" aria-current="page">Self-attention</a>
+        <a href="position.html">Position</a>
+        <a href="heads.html">BERT heads</a>
+      </nav>
+    </div>
+    <div class="accent-line"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="kicker">Demo B</p>
+    <h1>Self-attention, in your browser</h1>
+    <p class="lede">A word looks at the other words, spends a budget of attention, and mixes what it finds. Here the budget is not a metaphor. The shares on one row always add up to 100%.</p>
+
+    <div class="layout">
+      <aside class="tutorial panel" aria-labelledby="tut-title">
+        <h2 id="tut-title">Try this</h2>
+        <ol class="steps">
+          <li>
+            <strong>Start with the river.</strong>
+            <p>The default line is “I arrived at the bank after crossing the river.” Bank could be money or mud. This toy has already picked a side.</p>
+          </li>
+          <li>
+            <strong>Walk the four steps.</strong>
+            <p>Compare (a dot product: multiply matching numbers and add). Scale (divide by √dₖ, so a longer list does not win just by being longer). Share (softmax: positive shares that add up to 1). Blend (spend the shares on the value vectors).</p>
+          </li>
+          <li>
+            <strong>Click “bank”.</strong>
+            <p>Rows ask, columns answer. The brightest square in that row is river, about 84%. We set the vectors so that would happen. The page only did the sums.</p>
+          </li>
+          <li>
+            <strong>Nudge one score.</strong>
+            <p>The slider adds a little to one comparison, before the budget is shared out. Watch the other bars shrink. The total stays 100%. More for one word means less for the rest. Attention is a pie, not a pile.</p>
+          </li>
+          <li>
+            <strong>Shuffle the words.</strong>
+            <p>Without positions, the pattern moves with the words. River still likes river. The layer cannot tell who stood on the left. The grand name is permutation equivariance: shuffle the input, the output shuffles the same way.</p>
+          </li>
+          <li>
+            <strong>Type your own.</strong>
+            <p>Twelve words at most. Punctuation is ignored. A fresh sentence gets a seeded dice roll, so the same line always draws the same toy. Nothing on this page was trained.</p>
+          </li>
+        </ol>
+        <p class="small muted">Paper: Vaswani et al. 2017, §3.2.2, scaled dot-product attention. <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>.</p>
+      </aside>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="sentence-title">
+          <h2 id="sentence-title">The sentence</h2>
+          <form id="sentence-form">
+            <label for="sentence">Type or pick a short sentence</label>
+            <input id="sentence" name="sentence" type="text" maxlength="180" autocomplete="off" value="I arrived at the bank after crossing the river.">
+            <div class="row" style="margin-top: 0.7rem">
+              <button class="btn primary" type="submit">Use this sentence</button>
+              <button class="btn" type="button" id="preset-river">River sentence</button>
+              <button class="btn" type="button" id="shuffle">Shuffle the words</button>
+              <button class="btn" type="button" id="restore">Restore the order</button>
+            </div>
+          </form>
+          <p id="sentence-error" class="alert" role="alert" hidden></p>
+          <p id="sentence-note" class="small"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="steps-title">
+          <h2 id="steps-title">Four steps</h2>
+          <div class="tabs" role="tablist" aria-label="Attention steps">
+            <button class="btn" type="button" role="tab" id="tab-1" aria-controls="step-panel" aria-selected="true">1 · Compare</button>
+            <button class="btn" type="button" role="tab" id="tab-2" aria-controls="step-panel" aria-selected="false">2 · Scale</button>
+            <button class="btn" type="button" role="tab" id="tab-3" aria-controls="step-panel" aria-selected="false">3 · Share</button>
+            <button class="btn" type="button" role="tab" id="tab-4" aria-controls="step-panel" aria-selected="false">4 · Blend</button>
+          </div>
+          <div id="step-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+            <p id="step-prose"></p>
+            <div class="scroll-x"><table class="num-table" id="step-table"></table></div>
+          </div>
+          <p id="check" class="callout mech"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="heat-title">
+          <h2 id="heat-title">The grid</h2>
+          <p id="heat-help">Each square is how much the row-word attends to the column-word, after softmax. Click a square to pick the score the slider nudges.</p>
+          <div class="legend" aria-hidden="true">
+            <span>0</span>
+            <span class="legend-bar"></span>
+            <span>1</span>
+          </div>
+          <div class="heat-scroll" tabindex="0" aria-labelledby="heat-title">
+            <div id="heat" class="heat"></div>
+          </div>
+          <p class="small muted">On a phone, swipe the grid sideways. The left-hand names stay put.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="budget-title">
+          <h2 id="budget-title">Attention is a budget</h2>
+          <p id="budget-intro"></p>
+          <ul id="bars" class="bars"></ul>
+          <p class="callout pay" id="budget-total"></p>
+          <div>
+            <label for="nudge">Nudge added to one scaled score, before the budget is shared out</label>
+            <p id="nudge-pair" class="small"></p>
+            <input id="nudge" type="range" min="-6" max="8" step="0.1" value="0">
+            <p>Nudge: <output id="nudge-value" for="nudge">0.0</output></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="shuffle-title">
+          <h2 id="shuffle-title">Shuffle check</h2>
+          <p id="equiv"></p>
+        </section>
+
+        <details class="panel">
+          <summary>Show the toy vectors and Q, K, V</summary>
+          <div id="matrices"></div>
+        </details>
+      </div>
+    </div>
+    <p id="live" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Demo B · scaled dot-product attention · Vaswani et al. 2017, §3.2.2.</p>
+      <p>Hand-set toy, or a seeded dice roll. Not a trained model.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/attention.js"></script>
+</body>
+</html>

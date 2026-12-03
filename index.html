@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the Machine · The Horizon Problem</title>
+  <meta name="description" content="A free interactive companion to Episode 2 of The Horizon Problem: how Transformers pay attention, from Vaswani et al. 2017.">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-channel">The Horizon Problem</span>
+          <span class="brand-ep">Inside the Machine</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Demos">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="attention.html">Self-attention</a>
+        <a href="position.html">Position</a>
+        <a href="heads.html">BERT heads</a>
+      </nav>
+    </div>
+    <div class="accent-line"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">Episode 2 · companion demos</p>
+        <h1>Inside the Machine</h1>
+        <p class="tagline">From the edge of what we can see.</p>
+        <p class="lede">A free, public set of toys for the film about Transformers. You can poke a tiny attention layer in the browser, watch the paper’s positional waves turn like clock hands, and open real BERT heads in a notebook. No account, no install, except for the notebook, which runs on free Colab.</p>
+        <p>The episode follows <a href="https://arxiv.org/abs/1706.03762">“Attention Is All You Need”</a> (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin, 2017). The letters on the cards match the demos in the film.</p>
+      </div>
+      <aside class="panel instrument" aria-labelledby="toy-fact-title">
+        <div>
+          <p class="kicker">Hand-set toy</p>
+          <h2 id="toy-fact-title">A budget, not a vibe</h2>
+          <p>In the sentence about the river, the word <strong>bank</strong> spends</p>
+          <p class="fact-num" id="bank-pct">84%</p>
+          <p>of its attention on <strong>river</strong>. Every row still adds up to 100%. The numbers were chosen so this would happen. The sums are the real ones from the paper.</p>
+        </div>
+        <div id="preview-bars" class="preview-bars" hidden></div>
+      </aside>
+    </section>
+
+    <section class="panel video-card" aria-labelledby="video-title">
+      <div class="play" aria-hidden="true"><span>▶</span></div>
+      <div>
+        <h2 id="video-title">The film</h2>
+        <p>These pages sit beside Episode 2, “Inside the Machine”.</p>
+        <p><a class="btn primary" href="https://www.youtube.com/watch?v=VIDEO_ID">Watch the episode</a></p>
+        <p class="small muted">Placeholder link. When the episode is public, replace <span class="mono">VIDEO_ID</span> in this button with the real YouTube id.</p>
+      </div>
+    </section>
+
+    <h2>Three ways in</h2>
+    <div class="card-grid">
+      <a class="card" href="attention.html">
+        <span class="letter">DEMO B</span>
+        <h2>Self-attention</h2>
+        <p>Type a short sentence. Watch four steps turn it into a budget that always adds up to 100%. Shuffle the words and see the answer shuffle too.</p>
+        <span class="go">Open the toy</span>
+      </a>
+      <a class="card mech" href="position.html">
+        <span class="letter">DEMO C</span>
+        <h2>Where a word sits</h2>
+        <p>The paper’s sines and cosines, as a heatmap and as clock hands. Then why “dog bites man” is not “man bites dog”.</p>
+        <span class="go">Open the waves</span>
+      </a>
+      <a class="card pay" href="heads.html">
+        <span class="letter">DEMO D</span>
+        <h2>Real BERT heads</h2>
+        <p>A Colab notebook that loads the public model bert-base-uncased and walks through four heads, with the caveats said out loud.</p>
+        <span class="go">Open the notebook guide</span>
+      </a>
+    </div>
+
+    <section class="panel sources" aria-labelledby="src-title">
+      <h2 id="src-title">What this site is, and is not</h2>
+      <p>Demos B and C run entirely in your browser. Their vectors are toys: hand-set for the river sentence, or rolled from a fixed seed if you type your own. They are not a trained model, and they do not send your sentence anywhere.</p>
+      <p>Demo D downloads public model weights inside Google Colab. Attention pictures are clues, not a full explanation of the model. The page says so again, on purpose.</p>
+      <p>Paper: <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>. Code on this site is under the MIT licence.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>The Horizon Problem · Episode 2, “Inside the Machine” · From the edge of what we can see.</p>
+      <p>Toy numbers, unless a page says it is loading the public BERT model.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/home.js"></script>
+  <noscript><p class="wrap">The percentage on this page is filled in by a small script. With JavaScript off, the demos still explain the idea in text, and the same maths can be checked with <span class="mono">python3 python/checks.py</span>.</p></noscript>
+</body>
+</html>
