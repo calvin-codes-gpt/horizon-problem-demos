@@ -1,0 +1,8 @@
+{
+  "name": "Horizon Problem demos",
+  "install": "[ ! -d '/agent/repos/horizon-problem-demos' ] || cd '/agent/repos/horizon-problem-demos' || exit $?\ntest -f README.md",
+  "start": "[ ! -d '/agent/repos/horizon-problem-demos' ] || cd '/agent/repos/horizon-problem-demos' || exit $?\nif [ -f .cursor/start.sh ]; then exec bash .cursor/start.sh; fi\nexec python3 -m http.server 4173 --bind 0.0.0.0",
+  "ports": [
+    { "name": "demos", "port": 4173 }
+  ]
+}

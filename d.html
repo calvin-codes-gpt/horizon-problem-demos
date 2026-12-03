@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Heads · Inside the Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <nav class="nav" aria-label="Demos">
+      <a class="brand" href="index.html">The Horizon Problem<small>From the edge of what we can see.</small></a>
+      <ul>
+        <li><a href="index.html">Show</a></li>
+        <li><a href="b.html">Attention</a></li>
+        <li><a href="c.html">Position</a></li>
+        <li><a href="d.html" aria-current="page">Heads</a></li>
+      </ul>
+    </nav>
+    <header class="hero">
+      <p class="kicker">Demo D</p>
+      <h1>A picture, not an explanation</h1>
+      <p class="dek">These are attention weights from bert-base-uncased. Layer and head numbers start at zero. A bright cell means that head put weight there. It does not, by itself, mean the model understood the sentence.</p>
+    </header>
+    <main id="main" class="layout">
+      <section class="panel">
+        <h2 id="sentence-title">Loading</h2>
+        <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+        <div class="words" id="tokens" role="group" aria-label="Query token"></div>
+        <div class="grid-scroll">
+          <div class="heat" id="heat" role="grid" aria-label="Head weights"></div>
+        </div>
+      </section>
+      <aside class="panel">
+        <h2>This head</h2>
+        <div class="sliders">
+          <label>Layer <output id="layer-out">0</output>
+            <input id="layer" type="range" min="0" max="11" value="7">
+          </label>
+          <label>Head <output id="head-out">0</output>
+            <input id="head" type="range" min="0" max="11" value="10">
+          </label>
+        </div>
+        <p class="readout" id="readout"></p>
+        <div class="bars" id="bars"></div>
+        <p class="warn">Enjoy the picture. Don’t say the model understood the sentence because a line landed on a word.</p>
+      </aside>
+    </main>
+    <footer class="foot">bert-base-uncased. One forward pass on two sentences. Weights are rounded for the page.</footer>
+  </div>
+  <script src="assets/demo-d.js"></script>
+</body>
+</html>

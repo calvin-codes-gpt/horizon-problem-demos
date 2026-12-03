@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Attention · Inside the Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <nav class="nav" aria-label="Demos">
+      <a class="brand" href="index.html">The Horizon Problem<small>From the edge of what we can see.</small></a>
+      <ul>
+        <li><a href="index.html">Show</a></li>
+        <li><a href="b.html" aria-current="page">Attention</a></li>
+        <li><a href="c.html">Position</a></li>
+        <li><a href="d.html">Heads</a></li>
+      </ul>
+    </nav>
+    <header class="hero">
+      <p class="kicker">Demo B</p>
+      <h1>Compare, weigh, blend</h1>
+      <p class="dek">Each word is four hand-set numbers: water, place, motion, glue. The query for “place” is wired to look for “water”. Pick a word. Its row is one budget: the weights add up to one.</p>
+    </header>
+    <main id="main" class="layout">
+      <section class="panel">
+        <h2>Who is asking?</h2>
+        <div class="words" id="words" role="group" aria-label="Query word"></div>
+        <div class="grid-scroll">
+          <div class="heat" id="heat" role="grid" aria-label="Attention weights"></div>
+        </div>
+        <p class="note">Rows ask. Columns answer. Gold is a large share of that row’s budget.</p>
+      </section>
+      <aside class="panel">
+        <h2>This row</h2>
+        <p class="readout" id="readout"></p>
+        <div class="bars" id="bars"></div>
+        <p class="warn">Toy. These numbers were chosen so the picture would be readable. They were not trained.</p>
+      </aside>
+    </main>
+    <footer class="foot">Scaled dot-product attention. Scores are divided by √4, which is 2, before the softmax.</footer>
+  </div>
+  <script src="assets/toy.js"></script>
+  <script src="assets/demo-b.js"></script>
+</body>
+</html>

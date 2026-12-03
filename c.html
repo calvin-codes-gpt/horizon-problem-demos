@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Position · Inside the Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <nav class="nav" aria-label="Demos">
+      <a class="brand" href="index.html">The Horizon Problem<small>From the edge of what we can see.</small></a>
+      <ul>
+        <li><a href="index.html">Show</a></li>
+        <li><a href="b.html">Attention</a></li>
+        <li><a href="c.html" aria-current="page">Position</a></li>
+        <li><a href="d.html">Heads</a></li>
+      </ul>
+    </nav>
+    <header class="hero">
+      <p class="kicker">Demo C</p>
+      <h1>Teaching a set to count</h1>
+      <p class="dek">Bare attention treats a sentence as a bag of words. Shuffle them and it shuffles its answers to match. A position tint, sine and cosine at several speeds, is added to each word before that happens.</p>
+    </header>
+    <main id="main" class="layout">
+      <section class="panel">
+        <h2>Dog bites man</h2>
+        <div class="toggle">
+          <button id="tint" type="button" aria-pressed="false">Add the position tint</button>
+          <span id="tint-state">Tint off. The layer cannot tell the sentences apart.</span>
+        </div>
+        <div class="vectors" id="vectors"></div>
+        <p class="note">Same three word-vectors, two orders. The difference is measured after putting the words back in the same order.</p>
+      </section>
+      <aside class="panel">
+        <h2>The tint</h2>
+        <p class="diff" id="diff">0</p>
+        <div class="grid-scroll">
+          <div class="pe" id="pe" aria-hidden="true"></div>
+        </div>
+        <p class="note">Sixteen positions, eight dimensions. Cyan is negative, gold is positive. The fastest hand is on the left.</p>
+      </aside>
+    </main>
+    <footer class="foot">Sinusoidal positions, as in Vaswani et al. 2017. The four-number toy uses the first four of those dimensions.</footer>
+  </div>
+  <script src="assets/toy.js"></script>
+  <script src="assets/demo-c.js"></script>
+</body>
+</html>
